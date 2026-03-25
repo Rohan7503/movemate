@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Items — MoveMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <a class="site-title" href="/" style="text-decoration:none;color:#fff;">MoveMate</a>
+        <nav class="nav">
+            <a href="{{ url_for('customer_bp.profile') }}">Profile</a>
+            <a href="{{ url_for('move_bp.list_moves') }}">My Moves</a>
+            <a href="{{ url_for('auth_bp.login_page') }}">Log out</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <nav class="breadcrumb">
+            <a href="{{ url_for('move_bp.list_moves') }}">My Moves</a>
+            <span class="breadcrumb-sep">/</span>
+            <span>Rooms</span>
+            <span class="breadcrumb-sep">/</span>
+            <span>Boxes</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Items — Box #{{ box_id }}</span>
+        </nav>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if message %}
+            <div class="success">{{ message }}</div>
+        {% endif %}
+
+        <div class="form-section">
+            <h2>Add an Item</h2>
+            <form method="post" action="{{ url_for('item_bp.create') }}">
+                <input type="hidden" name="box_id" value="{{ box_id }}">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="item_name">Item Name</label>
+                        <input type="text" name="item_name" id="item_name" placeholder="e.g. Coffee Maker" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input type="text" name="category" id="category" placeholder="e.g. Appliances">
+                    </div>
+                    <div class="form-group">
+                        <label for="value">Value ($)</label>
+                        <input type="number" step="0.01" placeholder="e.g. 49.99" name="value" id="value">
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" name="quantity" id="quantity" value="1" min="1">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Add item</button>
+            </form>
+        </div>
+
+        <div class="form-section wide">
+            <h2>Items in this Box</h2>
+
+            {% if not items %}
+                <p style="color:var(--text-muted);font-size:0.9rem;">No items yet. Add one above.</p>
+            {% else %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Value</th>
+                            <th>Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td style="color:var(--text-muted);font-size:0.8rem;">{{ item.item_id }}</td>
+                            <td>{{ item.item_name }}</td>
+                            <td>{{ item.category or '—' }}</td>
+                            <td>{% if item.value %}${{ "%.2f"|format(item.value|float) }}{% else %}—{% endif %}</td>
+                            <td>{{ item.quantity }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 MoveMate. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

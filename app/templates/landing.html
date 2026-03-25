@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveMate — Organized Moving Made Easy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="landing-body">
+
+    <header class="landing-header">
+        <a class="landing-logo" href="/">MoveMate</a>
+        <nav class="landing-nav">
+            <a href="{{ url_for('auth_bp.login_page') }}">Log in</a>
+            <a class="btn-nav" href="{{ url_for('customer_bp.register_page') }}">Get started</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <p class="hero-eyebrow">Move management, simplified</p>
+        <h1>Your next move,<br>perfectly organized</h1>
+        <p>Plan your move from start to finish. Track rooms, pack boxes, catalogue items, and coordinate service providers — all in one place.</p>
+        <div class="hero-actions">
+            <a class="btn-hero" href="{{ url_for('customer_bp.register_page') }}">Create free account</a>
+            <a class="btn-hero btn-hero-outline" href="{{ url_for('auth_bp.login_page') }}">Log in</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <h2>Everything you need to move</h2>
+        <p class="features-subtitle">From planning to packing, MoveMate keeps every detail organized.</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">📦</span>
+                <h3>Track Moves</h3>
+                <p>Create moves with addresses, dates, estimated costs, and status tracking.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🏠</span>
+                <h3>Organize Rooms</h3>
+                <p>Break each move into rooms so packing stays structured and nothing gets missed.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🗃️</span>
+                <h3>Pack Boxes</h3>
+                <p>Label boxes, log weights, and flag fragile contents for each room.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📋</span>
+                <h3>Item Catalogue</h3>
+                <p>Record items with categories, values, and quantities for insurance and inventory.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🚛</span>
+                <h3>Service Providers</h3>
+                <p>Browse and link movers, storage providers, and cleaning services to your move.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 MoveMate. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

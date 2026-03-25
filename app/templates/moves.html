@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Moves — MoveMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script>
+        function deleteMove(moveId) {
+            if (!confirm('Delete this move? This will also remove all linked rooms, boxes, and items.')) return;
+            fetch(`/move/delete/${moveId}`, { method: 'POST' })
+                .then(r => r.json())
+                .then(data => { alert(data.message); location.reload(); })
+                .catch(err => alert('Error: ' + err));
+        }
+    </script>
+</head>
+<body>
+
+    <header class="header">
+        <a class="site-title" href="/" style="text-decoration:none;color:#fff;">MoveMate</a>
+        <nav class="nav">
+            <a href="{{ url_for('customer_bp.profile') }}">Profile</a>
+            <a href="{{ url_for('auth_bp.login_page') }}">Log out</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if message %}
+            <div class="success">{{ message }}</div>
+        {% endif %}
+
+        <!-- Create move form -->
+        <div class="form-section">
+            <h2>Create a New Move</h2>
+
+            <form method="post" action="{{ url_for('move_bp.create') }}">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;">
+                    <div>
+                        <h3 style="margin-top:0;">Source Address</h3>
+                        <div class="form-group">
+                            <label for="source_st_no">Street Number</label>
+                            <input type="number" name="source_st_no" id="source_st_no" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="source_st_name">Street Name</label>
+                            <input type="text" name="source_st_name" id="source_st_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="source_town">Town / City</label>
+                            <input type="text" name="source_town" id="source_town" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="source_zip">ZIP Code</label>
+                            <input type="number" name="source_zip" id="source_zip" required>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin-top:0;">Destination Address</h3>
+                        <div class="form-group">
+                            <label for="dest_st_no">Street Number</label>
+                            <input type="number" name="dest_st_no" id="dest_st_no" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dest_st_name">Street Name</label>
+                            <input type="text" name="dest_st_name" id="dest_st_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dest_town">Town / City</label>
+                            <input type="text" name="dest_town" id="dest_town" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dest_zip">ZIP Code</label>
+                            <input type="number" name="dest_zip" id="dest_zip" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid" style="margin-top:0.5rem;">
+                    <div class="form-group">
+                        <label for="move_date">Move Date</label>
+                        <input type="date" name="move_date" id="move_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="est_cost">Estimated Cost ($)</label>
+                        <input type="number" step="0.01" placeholder="e.g. 350.00" name="est_cost" id="est_cost">
+                    </div>
+                </div>
+                <div class="form-group" style="max-width:200px;">
+                    <label for="status">Status</label>
+                    <select name="status" id="status">
+                        <option value="planned">Planned</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" style="margin-top:0.5rem;">Create move</button>
+            </form>
+        </div>
+
+        <!-- Moves table -->
+        <div class="form-section wide">
+            <h2>My Moves</h2>
+
+            {% if not moves %}
+                <p style="color:var(--text-muted);font-size:0.9rem;">No moves yet. Create one above to get started.</p>
+            {% else %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>From (Addr ID)</th>
+                            <th>To (Addr ID)</th>
+                            <th>Date</th>
+                            <th>Est. Cost</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for move in moves %}
+                        <tr>
+                            <td style="color:var(--text-muted);font-size:0.8rem;">{{ move.move_id }}</td>
+                            <td>Addr #{{ move.source_address_id }}</td>
+                            <td>Addr #{{ move.destination_address_id }}</td>
+                            <td>{{ move.move_date }}</td>
+                            <td>{% if move.est_cost %}${{ "%.2f"|format(move.est_cost|float) }}{% else %}—{% endif %}</td>
+                            <td>
+                                {% if move.status == 'planned' %}
+                                    <span class="badge badge-planned">Planned</span>
+                                {% elif move.status == 'in_progress' %}
+                                    <span class="badge badge-progress">In Progress</span>
+                                {% elif move.status == 'completed' %}
+                                    <span class="badge badge-completed">Completed</span>
+                                {% else %}
+                                    <span class="badge">{{ move.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="td-actions">
+                                    <a class="btn btn-sm" href="{{ url_for('room_bp.list_rooms', move_id=move.move_id) }}">Rooms</a>
+                                    <a class="btn btn-sm" href="{{ url_for('provider_bp.providers_for_move', move_id=move.move_id) }}">Providers</a>
+                                    <button class="btn btn-sm btn-danger" onclick="deleteMove('{{ move.move_id }}')">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 MoveMate. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

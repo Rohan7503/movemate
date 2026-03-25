@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+env/
+
+# IDE / editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Local Flask artifacts
+instance/
+
+# Logs and databases
+*.log
+*.db
+*.sqlite3
+
+# PDF reports (course submissions, etc.)
+*.pdf
+
+# OS files
+desktop.ini

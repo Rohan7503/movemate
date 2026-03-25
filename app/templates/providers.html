@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Providers — MoveMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <a class="site-title" href="/" style="text-decoration:none;color:#fff;">MoveMate</a>
+        <nav class="nav">
+            <a href="{{ url_for('customer_bp.profile') }}">Profile</a>
+            <a href="{{ url_for('move_bp.list_moves') }}">My Moves</a>
+            <a href="{{ url_for('auth_bp.login_page') }}">Log out</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <nav class="breadcrumb">
+            <a href="{{ url_for('move_bp.list_moves') }}">My Moves</a>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Service Providers — Move #{{ move_id }}</span>
+        </nav>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if message %}
+            <div class="success">{{ message }}</div>
+        {% endif %}
+
+        <!-- Linked providers -->
+        <div class="form-section wide">
+            <h2>Providers Linked to This Move</h2>
+
+            {% if not linked_providers %}
+                <p style="color:var(--text-muted);font-size:0.9rem;">No providers linked yet. Browse and link one below.</p>
+            {% else %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Service Type</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in linked_providers %}
+                        <tr>
+                            <td style="color:var(--text-muted);font-size:0.8rem;">{{ p.provider_id }}</td>
+                            <td><strong>{{ p.name }}</strong></td>
+                            <td>{{ p.service_type }}</td>
+                            <td>{{ p.contact_no }}</td>
+                            <td>{{ p.email }}</td>
+                            <td>
+                                {% if p.avg_rating %}
+                                    <span class="rating">★ <span class="rating-value">{{ p.avg_rating }}</span></span>
+                                {% else %}
+                                    <span style="color:var(--text-muted);">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- All available providers -->
+        <div class="form-section wide">
+            <h2>All Available Providers</h2>
+
+            {% if not all_providers %}
+                <p style="color:var(--text-muted);font-size:0.9rem;">No providers available.</p>
+            {% else %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Service Type</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Rating</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in all_providers %}
+                        <tr>
+                            <td style="color:var(--text-muted);font-size:0.8rem;">{{ p.provider_id }}</td>
+                            <td><strong>{{ p.name }}</strong></td>
+                            <td>{{ p.service_type }}</td>
+                            <td>{{ p.contact_no }}</td>
+                            <td>{{ p.email }}</td>
+                            <td>
+                                {% if p.avg_rating %}
+                                    <span class="rating">★ <span class="rating-value">{{ p.avg_rating }}</span></span>
+                                {% else %}
+                                    <span style="color:var(--text-muted);">—</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form method="post" action="{{ url_for('provider_bp.link') }}">
+                                    <input type="hidden" name="move_id" value="{{ move_id }}">
+                                    <input type="hidden" name="provider_id" value="{{ p.provider_id }}">
+                                    <button type="submit" class="btn btn-sm">Link</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 MoveMate. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

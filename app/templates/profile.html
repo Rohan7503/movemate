@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — MoveMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <a class="site-title" href="/" style="text-decoration:none;color:#fff;">MoveMate</a>
+        <nav class="nav">
+            <a href="{{ url_for('move_bp.list_moves') }}">My Moves</a>
+            <a href="{{ url_for('auth_bp.login_page') }}">Log out</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if message %}
+            <div class="success">{{ message }}</div>
+        {% endif %}
+
+        <div class="form-section">
+            <h2>My Profile</h2>
+
+            <form method="post" action="{{ url_for('customer_bp.update_profile') }}">
+                <h3 style="margin-top:0;">Account Info</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" value="{{ customer.name }}" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" value="{{ customer.email }}" disabled>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="text" name="phone" id="phone" value="{{ customer.phone }}" required>
+                </div>
+
+                <h3>Home Address</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="st_no">Street Number</label>
+                        <input type="text" name="st_no" id="st_no" value="{{ customer.st_no }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="st_name">Street Name</label>
+                        <input type="text" name="st_name" id="st_name" value="{{ customer.st_name }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="town">Town / City</label>
+                        <input type="text" name="town" id="town" value="{{ customer.town }}">
+                    </div>
+                    <div class="form-group">
+                        <label for="zip">ZIP Code</label>
+                        <input type="text" name="zip" id="zip" value="{{ customer.zip }}">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="margin-top:0.5rem;">Save changes</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 MoveMate. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — MoveMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <a class="site-title" href="/" style="text-decoration:none;color:#fff;">MoveMate</a>
+        <nav class="nav">
+            <a href="{{ url_for('auth_bp.login_page') }}">Log in</a>
+            <a href="{{ url_for('customer_bp.register_page') }}">Register</a>
+        </nav>
+    </header>
+
+    <main class="auth-layout">
+        <div class="auth-card wide">
+            <h2>Create your account</h2>
+            <p class="auth-subtitle">Start organizing your next move today</p>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+            {% if message %}
+                <div class="success">{{ message }}</div>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('customer_bp.register') }}">
+
+                <h3 style="margin-top:0;">Personal Info</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" name="name" id="name" autocomplete="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="text" name="phone" id="phone" autocomplete="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" name="username" id="username" autocomplete="username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" autocomplete="new-password" required>
+                </div>
+
+                <h3>Home Address</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="st_no">Street Number</label>
+                        <input type="text" name="st_no" id="st_no" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="st_name">Street Name</label>
+                        <input type="text" name="st_name" id="st_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="town">Town / City</label>
+                        <input type="text" name="town" id="town" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="zip">ZIP Code</label>
+                        <input type="text" name="zip" id="zip" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="width:100%;justify-content:center;padding:0.65rem;margin-top:0.5rem;">Create account</button>
+            </form>
+
+            <p class="auth-footer-link">
+                Already have an account? <a href="{{ url_for('auth_bp.login_page') }}">Log in here</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 MoveMate. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

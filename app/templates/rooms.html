@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms — MoveMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <a class="site-title" href="/" style="text-decoration:none;color:#fff;">MoveMate</a>
+        <nav class="nav">
+            <a href="{{ url_for('customer_bp.profile') }}">Profile</a>
+            <a href="{{ url_for('move_bp.list_moves') }}">My Moves</a>
+            <a href="{{ url_for('auth_bp.login_page') }}">Log out</a>
+        </nav>
+    </header>
+
+    <main class="main">
+
+        <nav class="breadcrumb">
+            <a href="{{ url_for('move_bp.list_moves') }}">My Moves</a>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Rooms — Move #{{ move_id }}</span>
+        </nav>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        {% if message %}
+            <div class="success">{{ message }}</div>
+        {% endif %}
+
+        <div class="form-section">
+            <h2>Add a Room</h2>
+            <form method="post" action="{{ url_for('room_bp.create') }}">
+                <input type="hidden" name="move_id" value="{{ move_id }}">
+                <div class="form-group" style="max-width:360px;">
+                    <label for="room_name">Room Name</label>
+                    <input type="text" name="room_name" id="room_name" placeholder="e.g. Living Room" required>
+                </div>
+                <button type="submit" class="btn">Add room</button>
+            </form>
+        </div>
+
+        <div class="form-section wide">
+            <h2>Rooms in this Move</h2>
+
+            {% if not rooms %}
+                <p style="color:var(--text-muted);font-size:0.9rem;">No rooms yet. Add one above.</p>
+            {% else %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Room Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for room in rooms %}
+                        <tr>
+                            <td style="color:var(--text-muted);font-size:0.8rem;">{{ room.room_id }}</td>
+                            <td>{{ room.room_name }}</td>
+                            <td>
+                                <div class="td-actions">
+                                    <a class="btn btn-sm" href="{{ url_for('box_bp.list_boxes', room_id=room.room_id) }}">View Boxes</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 MoveMate. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
